@@ -245,7 +245,7 @@ for (const browserName of BROWSERS) {
       try {
         const fixture = makeRepo(root, size);
         console.log(`[sem-timing] ${browserName} ${sizeName}: ${fixture.files} files, +${fixture.added} -${fixture.deleted}`);
-        const browser = (browsers[browserName] ??= await LAUNCH[browserName as 'chromium' | 'webkit'].launch({ headless: true }));
+        const browser = (browsers[browserName] ??= await LAUNCH[browserName as 'chromium' | 'webkit'].launch({ headless: true, args: [] }));
         for (let run = 0; run < RUNS + 1; run++) {
           const session = await startReview(root, fixture.dir, `${browserName}-${run}`);
           try {
